@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 
 if (require('electron-squirrel-startup')) app.quit();
 
-// Lets the UI display saved photos via closet-img:// URLs (must run before app is ready)
+//display saved photos via closet-img:// urls must run before app is ready
 protocol.registerSchemesAsPrivileged([
   { scheme: 'closet-img', privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
@@ -26,13 +26,14 @@ function writeItems(items) {
   fs.writeFileSync(dataFile(), JSON.stringify(items, null, 2));
 }
 
-// The photo the user just picked, held here until they hit Save
+//picked photo held here until they hit save
 let pickedPath = null;
 
 const createWindow = () => {
   const mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
+    useContentSize: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
     },
@@ -48,7 +49,7 @@ const createWindow = () => {
 };
 
 app.whenReady().then(() => {
-  // Serve closet-img://images/<file> from the images folder only
+  //serve closet-img://images/<file> from the images folder only
   protocol.handle('closet-img', (request) => {
     const fileName = path.basename(decodeURIComponent(new URL(request.url).pathname));
     return net.fetch(pathToFileURL(path.join(imagesDir(), fileName)).toString());
@@ -56,7 +57,7 @@ app.whenReady().then(() => {
 
   ipcMain.handle('items:getAll', () => readItems());
 
-  // Open the file picker and return a preview of the chosen photo
+  //opens the file picker and return a preview of the chosen photo
   ipcMain.handle('items:pickImage', async (event) => {
     const win = BrowserWindow.fromWebContents(event.sender);
     const { canceled, filePaths } = await dialog.showOpenDialog(win, {
@@ -96,6 +97,41 @@ app.whenReady().then(() => {
 
     pickedPath = null;
     return item;
+  });
+
+  //editing the item details
+  ipcMain.handle('items:update', (_event, { id, name, category, color, replaceImage }) => {
+    const items = readItems();
+    const index = items.findIndex((i) => i.id === id);
+    if (index === -1) throw new Error('Item not found');
+
+    const item = { ...items[index], name, category, color };
+
+    //only use the picked photo if the user chose one during this edit
+    if (replaceImage && pickedPath) {
+      fs.mkdirSync(imagesDir(), { recursive: true });
+      const fileName = `${crypto.randomUUID()}${path.extname(pickedPath).toLowerCase()}`;
+      fs.copyFileSync(pickedPath, path.join(imagesDir(), fileName));
+      // Remove the old photo so unused files don't pile up
+      fs.rmSync(path.join(imagesDir(), path.basename(items[index].image)), { force: true });
+      item.image = fileName;
+      pickedPath = null;
+    }
+
+    items[index] = item;
+    writeItems(items);
+    return item;
+  });
+
+  // Delete an item and its photo
+  ipcMain.handle('items:delete', (_event, id) => {
+    const items = readItems();
+    const item = items.find((i) => i.id === id);
+    if (!item) return false;
+
+    fs.rmSync(path.join(imagesDir(), path.basename(item.image)), { force: true });
+    writeItems(items.filter((i) => i.id !== id));
+    return true;
   });
 
   createWindow();

@@ -1,0 +1,130 @@
+/* ---------- Outfit builder (stage is designed at 1280 x 800) ---------- */
+.fit {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 800px;
+  transform-origin: center;
+  background: url('./assets/leopard-retro.png') center / 1280px 800px no-repeat;
+  overflow: hidden;
+  font-family: 'VT323', monospace;
+}
+
+/* Top bar: 1280 x 54, #2A2121 */
+.topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 54px;
+  background: #2a2121;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 2;
+}
+.topbar h1 {
+  margin: 0;
+  font-family: 'VT323', monospace;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 24px;
+}
+.status { color: #ec9292; }
+.topbar .link {
+  background: none;
+  border: 0;
+  padding: 4px 8px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 24px;
+}
+.topbar .link:hover { color: #ec9292; }
+
+/* Center panel: 544 x 746 with an 8px black outline */
+.panel {
+  position: absolute;
+  top: 54px;
+  left: 368px;
+  width: 544px;
+  height: 746px;
+  box-sizing: border-box;
+  border: 8px solid #000;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.slot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.slot-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #fff;
+}
+.slot-view img {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: contain;
+}
+.slot-empty {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 24px;
+  text-align: center;
+  color: #8a7684;
+  font-size: 26px;
+}
+
+/* Control row: left, filler, play, filler, right (132 / 72 / 132 / 72 / 132) */
+.controls {
+  height: 132px;
+  display: grid;
+  grid-template-columns: 132fr 72fr 132fr 72fr 132fr;
+}
+.controls .btn {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+.controls .btn:hover { filter: brightness(1.07); }
+.controls .btn:active {
+  transform: translate(1px, 1px);
+  filter: brightness(0.9);
+}
+.btn-left  { background-image: url('./assets/btn-left.png'); }
+.btn-play  { background-image: url('./assets/btn-play.png'); }
+.btn-right { background-image: url('./assets/btn-right.png'); }
+.filler {
+  background: url('./assets/btn-blank.png') center / 100% 100% no-repeat;
+}

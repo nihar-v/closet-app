@@ -119,3 +119,36 @@ body {
 }
 .modal-actions button:disabled { opacity: 0.5; cursor: default; }
 .modal-actions .secondary { background: #eee; color: var(--text); }
+
+.card-img { position: relative; }
+
+.card-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.card:hover .card-actions { opacity: 1; }
+.card-actions button {
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+html, body {
+  cursor: -webkit-image-set(url('./assets/cursor.png') 1x, url('./assets/cursor-2x.png') 2x) 3 0, auto;
+}
+button {
+  cursor: -webkit-image-set(url('./assets/cursor.png') 1x, url('./assets/cursor-2x.png') 2x) 3 0, auto !important;
+}
+
+.sidebar .back-btn {
+  background: var(--pink-light);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
