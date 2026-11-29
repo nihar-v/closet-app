@@ -61,3 +61,61 @@ body {
   place-items: center;
   margin-bottom: 8px;
 }
+
+.card-img { overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card strong { display: block; }
+.card span { color: #8a7684; }
+
+.sidebar .add-btn {
+  background: var(--yellow);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 42, 53, 0.45);
+  display: grid;
+  place-items: center;
+}
+.modal {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.modal h2 { margin: 0; color: var(--pink); }
+.modal label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.modal input, .modal select {
+  padding: 8px;
+  border: 1px solid #e6cfdc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.photo-drop {
+  aspect-ratio: 1;
+  border: 2px dashed var(--pink);
+  border-radius: 12px;
+  background: var(--pink-light);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  color: var(--text);
+}
+.photo-drop img { width: 100%; height: 100%; object-fit: cover; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.modal-actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--pink);
+  color: white;
+  cursor: pointer;
+}
+.modal-actions button:disabled { opacity: 0.5; cursor: default; }
+.modal-actions .secondary { background: #eee; color: var(--text); }
