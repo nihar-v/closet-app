@@ -1,0 +1,63 @@
+:root {
+  --pink: #ff8fc7;
+  --pink-light: #ffe3f1;
+  --yellow: #ffd84d;
+  --text: #3a2a35;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--pink-light);
+}
+
+.layout { display: flex; height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  padding: 20px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar h1 { font-size: 20px; color: var(--pink); margin: 0 0 12px; }
+.sidebar button {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+}
+.sidebar button.active { background: var(--pink); color: white; }
+
+.grid {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+.empty { grid-column: 1 / -1; }
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 10px;
+  font-size: 13px;
+}
+.card-img {
+  aspect-ratio: 1;
+  background: var(--pink-light);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
